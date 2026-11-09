@@ -13,6 +13,7 @@
     ./boot.nix
     ./networking.nix
     ./desktop.nix
+    ./performance.nix
     # users
     ../../nixos-modules/users/kuflierl/default.nix
   ];
