@@ -25,6 +25,8 @@
       vaapiDriver = "intel-media-driver";
       mediaRuntime = "vpl-gpu-rt";
     };
+    # setcap wrapper
+    intel-gpu-tools.enable = true;
     # enable mode switching for multi certain USB WLAN and WWAN adapters
     usb-modeswitch.enable = true;
   };
