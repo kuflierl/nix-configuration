@@ -10,8 +10,8 @@
     # Intel Arc A370M dGPU: restore automatic power management.
     ACTION=="add|bind", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x5693", TEST=="power/control", ATTR{power/control}="auto"
 
-    # Set NVMe SSDs to auto power management
-    ACTION=="add", SUBSYSTEM=="block", KERNEL=="nvme*", ATTR{power/control}="auto"
+    # Enable runtime power management for NVMe PCI controllers
+    ACTION=="add", SUBSYSTEM=="pci", DRIVER=="nvme", TEST=="power/control", ATTR{power/control}="auto"
   '';
 
   nix.settings.build-dir = "/var/nixbldtmp";
