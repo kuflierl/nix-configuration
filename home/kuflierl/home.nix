@@ -1,5 +1,4 @@
 {
-  self,
   config,
   pkgs,
   lib,
@@ -11,8 +10,6 @@
   # manage.
   home.username = "kuflierl";
   home.homeDirectory = "/home/${config.home.username}";
-
-  nixpkgs.overlays = [ self.overlays.default ];
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release

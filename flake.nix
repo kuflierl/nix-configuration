@@ -106,6 +106,7 @@
             system = "x86_64-linux";
             specialArgs = { inherit self nixpkgs; };
             modules = [
+              home-manager.nixosModules.home-manager
               disko.nixosModules.disko
               preservation.nixosModules.preservation
               sops-nix.nixosModules.sops
@@ -114,6 +115,12 @@
               ./nixos-modules/common
               ./nixos-modules/common-config
               ./hosts/kul6/configuration.nix
+              {
+                home-manager = {
+                  users.kuflierl = import ./home/kuflierl/home.nix;
+                  useGlobalPkgs = true;
+                };
+              }
             ];
           };
         };
@@ -123,11 +130,12 @@
 
           # Specify your home configuration modules here, for example,
           # the path to your home.nix.
-          modules = [ ./home/kuflierl/home.nix ];
-
-          # Optionally use extraSpecialArgs
-          # to pass through arguments to home.nix
-          extraSpecialArgs = { inherit self; };
+          modules = [
+            ./home/kuflierl/home.nix
+            {
+              nixpkgs.overlays = [ self.overlays.default ];
+            }
+          ];
         };
       };
     });
