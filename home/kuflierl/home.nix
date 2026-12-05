@@ -74,7 +74,7 @@
       # creative
       krita
       gimp
-      audacity
+      tenacity
       kdePackages.kdenlive
       blender
       obs-studio
