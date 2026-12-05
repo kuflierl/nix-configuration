@@ -14,6 +14,7 @@
     ./networking.nix
     ./desktop.nix
     ./performance.nix
+    ./vm.nix
     # users
     ../../nixos-modules/users/kuflierl/default.nix
   ];
