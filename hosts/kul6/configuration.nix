@@ -66,6 +66,8 @@
     # kio-fuse
     kdePackages.kio-fuse
     kdePackages.kio-extras
+    # packages that need desktop files
+    kdePackages.ksshaskpass
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
