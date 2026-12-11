@@ -71,10 +71,23 @@
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
+  programs = {
+    gnupg.agent = {
+      enable = true;
+      enableSSHSupport = false;
+    };
+    ssh = {
+      startAgent = true;
+      agentTimeout = "15m";
+      enableAskPassword = true;
+
+      extraConfig = ''
+        AddKeysToAgent 5m
+      '';
+    };
   };
+
+  environment.sessionVariables.SSH_ASKPASS_REQUIRE = "prefer";
 
   # emulation for aarch64
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
