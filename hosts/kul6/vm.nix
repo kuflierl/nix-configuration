@@ -1,5 +1,4 @@
-{ lib, ... }:
-{
+{ lib, ... }: {
   virtualisation.vmVariant = {
     virtualisation = {
       cores = 2;

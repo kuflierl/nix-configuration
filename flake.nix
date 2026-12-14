@@ -132,9 +132,7 @@
           # the path to your home.nix.
           modules = [
             ./home/kuflierl/home.nix
-            {
-              nixpkgs.overlays = [ self.overlays.default ];
-            }
+            { nixpkgs.overlays = [ self.overlays.default ]; }
           ];
         };
       };
